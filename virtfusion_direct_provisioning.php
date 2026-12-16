@@ -1245,6 +1245,7 @@ class VirtfusionDirectProvisioning extends Module
         $rules = [
             'virtfusion_hostname' => [
                 'valid' => [
+                    'pre_format' => [[$this, 'formatHostname']],
                     'rule' => [[$this, 'validateHostname']],
                     'message' => Language::_('VirtfusionDirectProvisioning.client.!error.host.valid', true)
                 ]
@@ -2262,6 +2263,11 @@ class VirtfusionDirectProvisioning extends Module
                 'virtfusion_ipv6_cidr'
             ]
         ];
+    }
+
+    public function formatHostname($host_name)
+    {
+        return strtolower(trim((string) $host_name));
     }
 
     /**
