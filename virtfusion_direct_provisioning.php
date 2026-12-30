@@ -1019,8 +1019,11 @@ class VirtfusionDirectProvisioning extends Module
             }
         }
 
+        // Preserve the stored IPv6 subnet because queued service changes may contain an outdated value
+        unset($vars['virtfusion_ipv6_cidr']);
+
         // Return all the service fields
-        $fields = ['virtfusion_server_id', 'virtfusion_hostname', 'virtfusion-os_template', 'virtfusion_password', 'virtfusion-base_ips', 'additional_num_ips', 'virtfusion_ip'];
+        $fields = ['virtfusion_server_id', 'virtfusion_hostname', 'virtfusion-os_template', 'virtfusion_password', 'virtfusion-base_ips', 'additional_num_ips', 'virtfusion_ip', 'virtfusion_ipv6_cidr'];
         $encrypted_fields = ['virtfusion_password'];
         $return = [];
         foreach ($fields as $field) {
